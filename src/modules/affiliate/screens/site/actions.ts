@@ -37,6 +37,9 @@ export async function createStandardPages(formData: FormData) {
     back(sitePath(brandId), "error", `Add the ${missing.join(", ")} under Business details on the brand's Overview first.`);
   }
 
+  // The legal pages name the domain, so there is nothing true to write without one (AW-04).
+  if (!brand!.domain) back(sitePath(brandId), "error", launchRefusalMessage("page_domain_missing"));
+
   const { data: templates, error: templateError } = await supabase
     .from("compliance_templates")
     .select("key, title, body")

@@ -269,6 +269,28 @@ export async function importForClient(
   return summariseImport(rows, inserted?.length ?? 0);
 }
 
+// AW-03: can sales reports be fetched automatically for this client? Asks
+// ClickBank for today's orders and stores nothing. Returns null when it works,
+// otherwise the reason in plain words.
+export async function checkConnection(supabase: SupabaseClient, clientId: string): Promise<string | null> {
+  const { data: connections, error } = await supabase
+    .from("connections")
+    .select("secret_ref")
+    .eq("client_id", clientId)
+    .eq("provider", "clickbank");
+  if (error) return "The connection could not be checked. Try again in a moment.";
+  const refusal = importRefusal(connections ?? []);
+  if (refusal) return refusal;
+  if (!process.env.CLICKBANK_API_KEY) return "No ClickBank key is set on the server yet. Follow the instructions below, or carry on without it.";
+  const today = new Date().toISOString().slice(0, 10);
+  try {
+    await fetchOrders(today, today);
+    return null;
+  } catch {
+    return "ClickBank did not accept the connection. Check that the key is current and may read orders, or carry on without it.";
+  }
+}
+
 // The sentence shown after an import.
 export function importNotice(r: ImportResult): string {
   if (r.fetched === 0) return "ClickBank returned no transactions for that date range.";

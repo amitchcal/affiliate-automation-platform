@@ -41,3 +41,5 @@ T-07 (business type switches modules) is built in increments 5 and 5.1 and is no
 ## Migration numbers
 
 Each batch plan reserves its migration numbers. A plan written while another batch is being built uses numbers after that batch's reservation, so the two never clash. Batch 1 uses 0008 and 0009.
+
+The affiliate launch wizard (approved 27 December 2026) reserves 0013 to 0018; see `launch-wizard-plan.md`. It takes over W-02 to W-04 for affiliate brands from batch 3, and overlaps batches 4 and 5. Later batches start at 0019.

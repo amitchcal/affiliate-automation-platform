@@ -2,6 +2,7 @@ import Link from "next/link";
 import { failedHosts, failedHostWarning } from "@/core/domains/DomainWarnings";
 import { notFound } from "next/navigation";
 import { getClientUnmatched } from "@/modules/affiliate/results/results";
+import { StartBrandForm } from "@/core/screens/StartBrandForm";
 import { StatusMessages } from "@/core/components/StatusMessages";
 import { businessTypeLabel } from "@/core/modules";
 import { createClient } from "@/core/supabase/server";
@@ -34,6 +35,11 @@ export default async function ClientPage({
     (row) => row.role === "owner" || (row.role === "client_admin" && row.client_id === clientId),
   );
 
+  // Starting a brand (AW-04) is for the owner and this client's operators; the database enforces it.
+  const managesBrands = (own ?? []).some(
+    (row) => row.role === "owner" || (row.role === "operator" && row.client_id === clientId),
+  );
+
   const unmatchedNet = unmatched.netCommission;
   const hasUnmatched = unmatched.records > 0;
 
@@ -59,7 +65,7 @@ export default async function ClientPage({
               <Link href={`/brands/${brand.id}`} className="rowlink">
                 <strong>{brand.name}</strong>
                 <span>
-                  {businessTypeLabel(brand.business_type)}, {brand.domain}
+                  {businessTypeLabel(brand.business_type)}, {brand.domain ?? "no domain yet"}
                   {brand.niche ? `, ${brand.niche}` : ", niche not chosen"}
                 </span>
               </Link>
@@ -76,6 +82,7 @@ export default async function ClientPage({
       ) : (
         <p className="panel empty">This client has no brands yet.</p>
       )}
+      {managesBrands ? <StartBrandForm clientId={client.id} /> : null}
       {hasUnmatched ? (
         <section className="stack" aria-labelledby="unmatched">
           <div>

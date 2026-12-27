@@ -101,6 +101,23 @@ authenticator app on their phone. The code changes every 30 seconds.
 
 ---
 
+## The launch wizard
+
+A new brand needs only a working name. The launch wizard then leads an affiliate brand through 12 steps, from a
+profile to a live, tracked site. Steps 1 to 3 work today; the rest are listed and marked "Not built yet".
+
+- **Saving.** Answers save as they are typed. Closing the browser loses nothing, and the wizard reopens at the first
+  unfinished step on any device.
+- **Modes.** Each step shows how it runs: AUTO (the app does it), ASSISTED (the app prepares it, a person pastes it) or
+  GUIDED (numbered instructions). When a step does not work, a button switches it to the next mode down.
+- **Platforms.** Step 2 compares affiliate networks and recommends one. Every figure shows its source and the date it was
+  checked, or "Unknown". A platform about which too little is known is never recommended. The owner adds or updates a
+  platform with a form; no code is needed.
+- **Accounts.** Step 3 guides a person through opening the account on the platform's own site and records only its status
+  and public name. Passwords, tax, bank and identity details are never asked for.
+
+---
+
 ## Offers
 
 An **offer** is a product that the brand promotes on commission. For example, if the brand is

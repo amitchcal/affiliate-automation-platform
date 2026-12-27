@@ -45,6 +45,7 @@ export const LAUNCH_REFUSALS: Record<string, string> = {
   site_not_allowed: "Only the owner and operators can set up a site or take it live.",
   site_module_off: "Affiliate marketing is not switched on for this brand.",
   site_details_missing: "Fill in the business details on the Overview tab first: operator name, address, and contact email.",
+  site_domain_missing: "This brand has no domain yet. Choose one before setting up its site.",
   site_not_set_up: "Set up the site first.",
   site_not_ready: "Not live yet. Every item on the launch checklist must pass first.",
   site_already_live: "The site is already live.",
@@ -55,6 +56,7 @@ export const LAUNCH_REFUSALS: Record<string, string> = {
   signup_privacy_outdated:
     "Publish the current Privacy Policy first: Update from template, review it, and publish it. It must keep the paragraph on email sign-up.",
   signup_no_contact_email: "Add a contact email under Business details first. The Privacy Policy tells subscribers to write to it.",
+  page_domain_missing: "This brand has no domain yet, and its legal pages name the domain. Choose one first.",
   page_site_live: "A standard page cannot be unpublished while the site is live. Take the site offline first.",
   page_update_not_allowed: "Only the owner and operators can update a page from the template.",
   page_not_from_template: "This page was not made from a template.",

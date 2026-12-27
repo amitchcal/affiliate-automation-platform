@@ -54,7 +54,7 @@ export async function LaunchSections({
   brand,
 }: {
   supabase: SupabaseClient;
-  brand: { id: string; client_id: string; domain: string };
+  brand: { id: string; client_id: string; domain: string | null };
 }) {
   const returnTo = `/brands/${brand.id}/site`;
   const [{ canManage, canApprove }, { data: site }, { data: checklist }, { data: hostRows }, { data: count }] = await Promise.all([
@@ -219,7 +219,7 @@ export async function LaunchSections({
             <input type="hidden" name="brand_id" value={brand.id} />
             <label>
               Domain
-              <input type="text" name="host" required placeholder={brand.domain} />
+              <input type="text" name="host" required placeholder={brand.domain ?? "example.com"} />
             </label>
             <fieldset>
               <legend>Purpose</legend>

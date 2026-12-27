@@ -32,7 +32,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .topbar .brandmark { font-weight: 650; color: var(--ink); text-decoration: none; }
 .topbar .who { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; }
 .crumbs { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-.stack { display: grid; gap: 28px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .lede { color: var(--muted); margin-top: 6px; }
 
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 20px; }
@@ -113,3 +113,46 @@ table.links { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 table.links th, table.links td { text-align: left; padding: 8px 10px; border-top: 1px solid var(--line); vertical-align: top; }
 table.links th { color: var(--muted); font-weight: 600; border-top: 0; }
 table.links td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Launch wizard: the steps beside the step */
+.wizard { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 32px; align-items: start; }
+.steps { position: sticky; top: 16px; }
+.steps ol { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; }
+.steps a, .stepoff { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 7px 8px; border-radius: 4px; text-decoration: none; }
+.steps a:hover { background: var(--surface); }
+.steps a[aria-current="step"] { background: var(--surface); box-shadow: inset 3px 0 0 var(--ink); }
+.steps strong { display: block; font-size: 0.92rem; color: var(--ink); }
+.steps .hint { display: block; font-size: 0.8rem; }
+.stepoff strong { color: var(--muted); font-weight: 600; }
+.stepno { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.steps li[data-state="done"] .stepno { color: var(--paid); font-weight: 650; }
+.hint { color: var(--muted); font-size: 0.9rem; }
+.hint.block { display: block; margin-top: 4px; }
+.tight { gap: 12px; }
+.modebar { font-size: 0.92rem; }
+.savestate { margin: 0; }
+.unknownvalue { color: var(--needs); font-style: italic; }
+.scroll { overflow-x: auto; }
+.guide { margin: 0; padding-left: 24px; display: grid; gap: 10px; }
+.guide > li { padding: 14px 18px; }
+.guide > li::marker { font-weight: 650; color: var(--ink); }
+.guide p + p { margin-top: 6px; }
+.panel ul, .panel ol, .error ul { margin: 0; padding-left: 20px; }
+input[type="date"] { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--ink); width: 100%; }
+fieldset.panel { border: 1px solid var(--line); padding: 20px; }
+fieldset.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+fieldset.grid .wide { grid-column: 1 / -1; }
+@media (max-width: 800px) {
+  .wizard { grid-template-columns: minmax(0, 1fr); }
+  .steps { position: static; }
+  .steps ol { max-height: 220px; overflow-y: auto; border: 1px solid var(--line); border-radius: 6px; }
+}
+@media (max-width: 640px) { fieldset.grid { grid-template-columns: 1fr; } }
+form.grid > label, fieldset.grid > label { align-content: start; }
+details > summary { cursor: pointer; color: var(--ink); font-weight: 600; }
+details[open] > summary { margin-bottom: 12px; }
+@media (max-width: 640px) {
+  .topbar, .topbar .who { flex-wrap: wrap; }
+  .tabs { overflow-x: auto; overflow-y: hidden; }
+  .tabs a { white-space: nowrap; margin-bottom: 0; }
+}

@@ -63,7 +63,7 @@ export const moduleBadge = (page: Page, module: "Affiliate marketing" | "Dropshi
     .filter({ has: page.locator("strong", { hasText: new RegExp(`^${module}$`) }) })
     .locator(".status");
 
-export const AFFILIATE_TABS = ["Overview", "Offers", "Site and links", "Results"];
+export const AFFILIATE_TABS = ["Overview", "Launch wizard", "Offers", "Site and links", "Results"];
 
 /**
  * A database session as a test user, through the local API with the anon key,

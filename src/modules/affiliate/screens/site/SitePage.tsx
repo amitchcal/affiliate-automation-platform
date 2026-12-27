@@ -104,11 +104,15 @@ export default async function BrandSitePage({
 
   return (
     <main className="stack">
-      <p>
-        <a href={previewBase} target="_blank" rel="noopener">
-          View the public site
-        </a>
-      </p>
+      {brand.domain ? (
+        <p>
+          <a href={previewBase} target="_blank" rel="noopener">
+            View the public site
+          </a>
+        </p>
+      ) : (
+        <p className="panel empty">This brand has no domain yet. Its site can be set up once a domain is chosen.</p>
+      )}
 
       <StatusMessages notice={notice} error={error} />
 
@@ -224,7 +228,7 @@ export default async function BrandSitePage({
                     <td>{link.channel}</td>
                     <td>{[link.campaign, link.creative].filter(Boolean).join(", ") || "None"}</td>
                     <td className="mono">
-                      https://{brand.domain}/go/{link.slug}
+                      https://{brand.domain ?? "your-domain"}/go/{link.slug}
                     </td>
                     <td className="num">{link.click_events?.[0]?.count ?? 0}</td>
                   </tr>

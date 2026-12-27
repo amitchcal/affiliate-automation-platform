@@ -4,6 +4,21 @@ One platform for running affiliate marketing and dropshipping brands: a shared c
 
 Story IDs refer to the story bank in `docs/user-stories.md`. The architecture rules are in `CLAUDE.md`. A plain-language explanation of the whole product is in `docs/how-it-works.md`.
 
+## Affiliate launch wizard, phase 1 (AW-01 to AW-07)
+
+Plan, decisions and proof that each protection works: `docs/plans/launch-wizard-plan.md`.
+
+| File | What it does | Stories |
+| --- | --- | --- |
+| `supabase/migrations/0013_wizard.sql` | Saved wizard state; brands without a domain, guarded so no legal page or site is made without one | AW-01 to AW-04 |
+| `supabase/migrations/0014_platforms.sql` | Platforms as data: figures and rules with source and date, modes, account guides, account status; `save_platform` for the form | AW-03, AW-05 to AW-07 |
+| `src/core/wizard/` | The engine: order, locks, resume, modes, autosave | AW-01 to AW-03 |
+| `src/core/screens/StartBrandForm.tsx` | Starts a brand from a name | AW-04 |
+| `src/modules/affiliate/wizard/`, `src/modules/affiliate/platforms/` | The 12 steps, the profile, the recommendation, accounts, the platform form | AW-04 to AW-07 |
+| `supabase/tests/wizard_rules.sql`, `supabase/tests/platform_rules.sql`, `e2e/wizard.spec.ts` | Tests | AW-01 to AW-07 |
+
+Apply: run `0013_wizard.sql`, then `0014_platforms.sql`, then `supabase/verify_wizard.sql` (eight rows "ok" and one of information). They need 0001 to 0012 first.
+
 ## Batch 2: go-live gate (S-01) and email sign-up (S-08)
 
 Plan: `docs/plans/batch-2-plan.md`. Sabotage report: `docs/plans/batch-2-sabotage-report.md`.

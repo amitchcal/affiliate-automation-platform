@@ -35,7 +35,7 @@ export default async function BrandLayout({
         </p>
         <h1>{brand.name}</h1>
         <p className="lede">
-          {brand.domain}, {businessTypeLabel(brand.business_type as string).toLowerCase()}
+          {brand.domain ?? "No domain yet"}, {businessTypeLabel(brand.business_type as string).toLowerCase()}
           {brand.target_country ? `, audience in ${brand.target_country}` : ""}
         </p>
         <BrandNav brandId={brand.id} tabs={tabsFor(brand.business_type as string, MODULES)} />

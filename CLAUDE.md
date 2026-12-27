@@ -2,7 +2,7 @@
 
 This file gives Claude Code the context for this repository. Read it before making changes. It records what the product is, what has been decided, what is built, and how work is expected to be done.
 
-Last updated: 17 October 2026, after batch 2 (go-live gate and email sign-up built and tested locally; batches 1 and 2 not applied to the hosted project; increment 5 still awaiting the owner's walkthrough).
+Last updated: 28 December 2026, after phase 1 of the affiliate launch wizard (branch `feature/affiliate-launch-wizard`, from `batch-2`; built and tested locally). Batches 1 and 2 are not recorded as applied to the hosted project; increment 5 still awaits the owner's walkthrough.
 
 ## What this product is
 
@@ -112,6 +112,7 @@ Do not put a product's price on a page. Link to the seller for the current price
 | 5.1 | Local Supabase in Docker for tests; 25 Playwright end-to-end tests of the increment 5 walkthrough; `npm run test:all` runs every test. Fixed three screens (Offers, tracked links, page editor) whose embedded queries 0006 had made ambiguous | Built. `npm run test:all` passes: 104 unit tests, five database suites, 25 end-to-end tests. Fix not yet checked on the live project. |
 | 6 | Batch 1. Invitations (T-03, 0008): People screen, invite, Send again, withdraw, accept, decline, email links that need Continue. Two-factor sign-in (T-05, 0009): required for owner, operators, client admins, optional for viewers, enforced by the database with a live-session check; owner's reset; recovery SQL | Built and tested on the local stack; see the batch report in `docs/plans/increment-6-plan.md` and `docs/plans/increment-6-sabotage-report.md`. 0008 and 0009 not applied on Supabase; real email waits for the SMTP account and deployment (PL-13). |
 | Batch 2 | Go-live gate (S-01, 0010): hosts proven by a DNS check (lookups only; the result written by the server with the service role), one verified row per host across clients, draft/live/offline sites with a launch checklist enforced by `go_live`, exact host matching, Links-only hosts, previews for members of the client only, live standard pages cannot be unpublished. Email sign-up (S-08, 0011, 0012): per-site switch (off by default), exact consent wording and version stored, no IP addresses, viewers see counts only, deletion leaves no address; Privacy Policy template version 2 reaching brands only through Update from template | Built and tested on the local stack; `docs/plans/batch-2-plan.md` and `docs/plans/batch-2-sabotage-report.md`. 0010 to 0012 not applied on Supabase. Real sign-ups wait for batch 16 (confirmation email, consent and policy version 2) and the per-visitor rate limit. |
+| Launch wizard, phase 1 | Wizard engine in core with saved state, locks, resume and mode fallback; brands started from a name, without a domain; affiliate platforms as data with sources (0013, 0014); Steps 1 to 3; Add platform form (AW-01 to AW-07) | Built and tested; plan and proof in `docs/plans/launch-wizard-plan.md`. 0013 and 0014 not applied on Supabase. ClickBank connection check untested with a real key. |
 
 ### Layout
 
@@ -119,7 +120,8 @@ Do not put a product's price on a page. Link to the seller for the current price
 supabase/migrations/   0001_core.sql, 0002_seed_first_client.sql, 0003_site.sql, 0004_results.sql,
                        0005_modules_and_test_brands.sql, 0006_client_consistency.sql, 0007_privacy_template_wording.sql,
                        0008_invitations.sql, 0009_two_factor.sql, 0010_sites_and_domains.sql,
-                       0011_subscribers_and_consent.sql, 0012_privacy_template_signup.sql
+                       0011_subscribers_and_consent.sql, 0012_privacy_template_signup.sql,
+                       0013_wizard.sql, 0014_platforms.sql
 supabase/tests/        access_rules.sql, site_rules.sql, results_rules.sql, consistency_rules.sql, module_rules.sql,
                        privacy_template_rules.sql, invitation_rules.sql, two_factor_rules.sql,
                        site_launch_rules.sql, subscriber_rules.sql, privacy_signup_rules.sql,
@@ -138,6 +140,7 @@ src/core/              shared by every business type; never imports a module
   brand-access.ts      server-side check that a brand has a module (server only)
   scoring/             scoring engine (config, score) and scoring-config loading
   compliance/          wording check (K-05)
+  wizard/              launch wizard engine: order, locks, resume, modes, autosave (AW-01 to AW-03)
   domains/             host rules, DNS-only domain check, resolver (test fake for the local stack only), actions, warnings (S-01)
   content/             Markdown renderer
   supabase/            server and public clients
@@ -159,7 +162,7 @@ src/middleware.ts      routing by domain, and sessions
 ```bash
 npm install
 npm run test:all    # every test; needs Docker Desktop running. Run before handing work over
-npm test            # unit tests (216)
+npm test            # unit tests (239)
 npm run typecheck
 npm run build
 npm run dev
@@ -211,6 +214,8 @@ The service role key is used for one thing: sending invitation emails (`src/core
 - A site goes live only through `go_live` (owner and operators), and only when the launch checklist passes; client admins may take it offline. While live, its published standard pages cannot be unpublished or deleted (0010).
 - Visitors sign up only through `subscribe()`: live site, switch on, current Privacy Policy (version and sign-up paragraph), the consent version the form showed. The wording stored comes from `consent_texts`. No IP address is stored. Viewers see counts only; deleting a subscriber leaves no address in our tables (0011, 0012).
 - A standard page cannot be published with a `{{placeholder}}` left in it, and a page's template version is set only by the database (0012).
+- A brand may have no domain until one is chosen; without one, no site can be set up and no legal page created. A domain, once set, cannot be cleared (0013).
+- A platform's figure or rule needs a source link and date, or it is Unknown. AUTO needs an adapter in code. Only the owner changes platforms. An account record refuses values that look like an email, a long number, a PAN or a key (0014).
 - Changes to configuration, offers, rules, connections, page publishing, invitations, and two-factor sign-in are written to `audit_log`, which cannot be updated or deleted.
 
 ## Offer scoring
@@ -314,7 +319,7 @@ The story bank of 13 October 2026 in `docs/user-stories.md` adds the dropshippin
 
 ## What to build next
 
-Follow "Build order" in the architecture section and the release plan in `docs/user-stories.md`. The earlier affiliate-only order (drafting agent as increment 5, management screens as increment 6) is replaced: the drafting agent and offer rules screen are now release R3, and Meta campaigns are R8.
+The owner moved the affiliate launch wizard ahead on 27 December 2026: phases 2 to 4 in `docs/plans/launch-wizard-plan.md`, each after his go-ahead. Otherwise follow "Build order" in the architecture section and the release plan in `docs/user-stories.md`. The earlier affiliate-only order (drafting agent as increment 5, management screens as increment 6) is replaced: the drafting agent and offer rules screen are now release R3, and Meta campaigns are R8.
 
 ## Working in batches
 

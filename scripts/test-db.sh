@@ -60,6 +60,11 @@ run_suite() {
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
   done
+  # The launch wizard (AW-01 to AW-07). A second run of each proves it is safe to apply twice.
+  for m in 0013_wizard 0014_platforms; do
+    $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
+    $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
+  done
   $PSQL -d "$db" -f supabase/tests/local_grants.sql >/dev/null
   $PSQL -d "$db" -f supabase/tests/local_sites.sql >/dev/null
   # A failing test stops psql with an ERROR, so the suite's PASSED line never prints.
@@ -129,3 +134,5 @@ run_suite map_test_two_factor supabase/tests/two_factor_rules.sql yes
 run_suite map_test_site_launch supabase/tests/site_launch_rules.sql
 run_suite map_test_subscribers supabase/tests/subscriber_rules.sql
 run_suite map_test_privacy_signup supabase/tests/privacy_signup_rules.sql
+run_suite map_test_wizard supabase/tests/wizard_rules.sql
+run_suite map_test_platforms supabase/tests/platform_rules.sql

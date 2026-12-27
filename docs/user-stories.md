@@ -251,6 +251,32 @@ Columns: Aff and Drop = applicable to each business; Workstream = Core, Affiliat
 | W-06 | As a client, I want the wizard to suggest answers from what it already knows, so that setup is quicker. | Yes | Yes | Core | Should | Not started | R10 | Suggestions include niche ideas, platforms, brand colours drawn from the logo, and policy text from the templates; each suggestion must be accepted or changed by the client before it is saved. |
 | W-07 | As a client, I want to revisit any step after setup, so that I can change my brand as it grows. | Yes | Yes | Core | Should | Not started | R10 | Every step stays editable; a change that affects something live, such as a published policy or an active campaign, follows the approval mode (C-06) and is logged. |
 
+## Epic 21: Affiliate launch wizard
+
+Added 27 December 2026, approved by the owner. All stories apply to affiliate marketing only and belong to the Affiliate workstream; the engine is in core. Plan: `docs/plans/launch-wizard-plan.md`. Numbered AW because W-01 to W-07 already exist.
+
+| ID | Story | Priority | Status | Acceptance |
+| --- | --- | --- | --- | --- |
+| AW-01 | As a beginner, I want one guided path, so that I always know the next action. | Must | Built (phase 1) | Steps show in order with status and mode; a step with an unmet prerequisite cannot open. |
+| AW-02 | As a beginner, I want my work saved, so that I can leave and return. | Must | Built (phase 1) | Closing the browser and signing in on another device reopens the last unfinished step with all answers. |
+| AW-03 | As a beginner, I want a fallback when a step fails, so that I am never stuck. | Must | Built (phase 1) | A forced AUTO failure offers ASSISTED or GUIDED and keeps the answers. |
+| AW-04 | As a beginner, I want to start a brand from my profile, so that advice fits me. | Must | Built (phase 1) | Seven answers are saved; a brand is created without a domain. |
+| AW-05 | As a beginner, I want one platform recommendation, so that I do not have to research networks. | Must | Built (phase 1) | Every comparison point shows a value with source and date, or Unknown; one platform is recommended with reasons. |
+| AW-06 | As a beginner, I want help opening an account, so that I am approved. | Must | Built (phase 1) | Four statuses work; rejection shows advice; no field asks for a password, tax, bank or identity detail. |
+| AW-07 | As the owner, I want to add a platform by form, so that no code is needed. | Must | Built (phase 1) | A platform saved in the form appears in Steps 2 and 3 in GUIDED mode without a deployment. |
+| AW-08 | As a beginner, I want niche ideas and candidate products, so that I have real options. | Must | Phase 2 | Pasted figures are read into candidates; unreadable rows are listed, not dropped. |
+| AW-09 | As a beginner, I want an honest score, so that I do not waste money. | Must | Phase 2 | Each factor shows value, source, date and reason; missing shows Unknown and lowers confidence; rejection rules override the score. |
+| AW-10 | As a beginner, I want rivals compared, so that readers can decide. | Must | Phase 2 | At least three rivals; every fact has a source link. |
+| AW-11 | As a beginner, I want safe brand names, so that the site can grow. | Must | Phase 3 | Ten names with availability or Unknown; a known seller's brand or misspelling is refused. |
+| AW-12 | As a beginner, I want a complete review site, so that I need no designer. | Must | Phase 3 | All pages exist; design from the niche; sitemap, valid schema, titles and descriptions. |
+| AW-13 | As the owner, I want publishing blocked on any failure, so that my accounts are safe. | Must | Phase 3 | Each failure names the rule, the text and the fix; the database refuses to publish without a current pass. |
+| AW-14 | As a beginner, I want to publish after approving, so that nothing goes live unseen. | Must | Phase 3 | Nothing is public before approval. |
+| AW-15 | As a beginner, I want prompts for my own notes and photographs, so that pages add value. | Should | Phase 3 | Each main page needs one original element before the compliance check passes. |
+| AW-16 | As a beginner, I want a 90-day plan, so that I know what to write. | Should | Phase 4 | Keywords have a source; the calendar fits the weekly hours. |
+| AW-17 | As a beginner, I want all results in one place, so that I can see progress. | Should | Phase 4 | Clicks, conversions, commission, refunds and rankings for a date range. |
+| AW-18 | As a beginner, I want a weekly summary, so that I know what to do next. | Should | Phase 4 | Up to three actions, each tied to a figure. |
+| AW-19 | As the owner, I want rankings imported from Google Search Console, so that I stop pasting them. | Could | Phase 4 | Rankings refresh after the account is connected. |
+
 ## Release plan
 
 | Release | Name | Workstream | Delivers | Stories |

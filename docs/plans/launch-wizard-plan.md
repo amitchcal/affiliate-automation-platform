@@ -1,0 +1,63 @@
+# Affiliate launch wizard: plan and phase 1 report
+
+Approved by the owner on 27 December 2026. Stories: AW-01 to AW-19 in `docs/user-stories.md`. Branch: `feature/affiliate-launch-wizard`, from `batch-2`.
+
+## Decisions
+
+| No. | Decision |
+| --- | --- |
+| D1 | Built in this repository, on top of `batch-2` |
+| D2 | One wizard. The engine is in core (`src/core/wizard`); the affiliate module supplies the 12 steps. It covers W-02 to W-04 for affiliate brands. Batch 3 is reduced to the dropshipping steps, the logo (W-01) and optional steps (W-05) |
+| D3 | The owner's eight search-traffic weights become a second scoring profile in phase 2. Too little known means no recommendation |
+| D4 | Page drafts are ASSISTED: the app prepares the prompt, the owner runs it and pastes the result |
+| D6 | Pilot product: InstaDoodle, if its seller's terms permit review sites |
+| D7 | Hosting: trial on Hostinger in phase 3 before paying for Vercel Pro |
+
+## Phases
+
+| Phase | Steps | Stories | Migrations |
+| --- | --- | --- | --- |
+| 1 | Engine, saved state, platforms, 1 to 3 | AW-01 to AW-07 | 0013, 0014 |
+| 2 | 4 to 6 | AW-08 to AW-10 | 0015 |
+| 3 | 7 to 10 | AW-11 to AW-15 | 0016, 0017 |
+| 4 | 11 and 12 | AW-16 to AW-19 | 0018 |
+
+## Phase 1: differences from the plan
+
+- One table, `wizard_steps`, instead of `wizard_runs` and `wizard_steps`: a brand has one wizard, so a second table held nothing.
+- `aff_platform_facts` and `aff_platform_guide` were added, so that figures and guides are data the owner can edit, each with its source.
+- The wizard tab shows for affiliate brands only until the dropshipping steps exist.
+- A brand cannot set up a site or create legal pages without a domain, because the legal text names it.
+
+## Phase 1: protections proved to fail when removed
+
+Run on 27 and 28 December 2026 on scratch databases. Each change was made to a copy; the named suites then failed for that reason.
+
+| # | Protection removed | Caught |
+| --- | --- | --- |
+| S1 | A viewer or client admin may write the wizard | Yes |
+| S2 | Any signed-in person reads every wizard | Yes |
+| S3 | A saved step may name another client | Yes |
+| S4 | The request may say who saved a step | Yes |
+| S5 | A brand's domain may be cleared | Yes |
+| S6 | A site may be set up without a domain | Yes |
+| S7 | A legal page may be made without a domain | Yes |
+| S8 | A figure without a source is accepted | Yes |
+| S9 | A rule without a source is accepted | Yes |
+| S10 | AUTO is accepted for a platform with no code behind it | Yes |
+| S11 | A long private-looking number is accepted as an account name | Yes |
+| S12 | An Indian PAN is accepted as an account name | Yes |
+| S13 | Anyone may change the rule pack | Yes |
+| S14 | save_platform does not check for the owner | Yes |
+| S15 | A password-only session reads platforms | Yes |
+| S16 | A viewer may change an account's status | Yes |
+| S17 | Another client reads an account's status | Yes |
+| S18 | A dropshipping brand may hold an affiliate account | Yes |
+| S19 | Account changes are not audited | Yes |
+
+## Known limits
+
+- The account name check catches emails, long numbers, PAN-shaped values and common key prefixes. It cannot recognise every private value.
+- Platform figures are as published on 27 December 2026. The ratings (good, fair, hard) are our own reading.
+- The ClickBank connection check has been tested only for its failure path. The success path needs a real key.
+- The wizard's own saves are not in the audit log; each step keeps who last saved it and when.
