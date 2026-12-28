@@ -6,6 +6,7 @@ import { createClient } from "@/core/supabase/server";
 import { loadScoringConfig } from "@/core/scoring/scoring-config";
 import { formLevel, formNumber, toOfferInput } from "@/modules/affiliate/offers/offers";
 import { scoreOffer } from "@/core/scoring/score";
+import { researchRefusal } from "@/modules/affiliate/research/refusals";
 import { requireAffiliate } from "@/modules/affiliate/guard";
 
 const offersPath = (brandId: string) => `/brands/${brandId}/offers`;
@@ -135,7 +136,7 @@ export async function approveOffer(formData: FormData) {
   if (error) {
     const message = error.message.includes("no approved rules record")
       ? "Approve the seller's rules for this offer first."
-      : `The offer was not approved: ${error.message}`;
+      : researchRefusal(error.message) ?? `The offer was not approved: ${error.message}`;
     back(brandId, "error", message);
   }
   if (!data || data.length === 0) back(brandId, "error", "The offer was not approved. Your role may not allow it.");

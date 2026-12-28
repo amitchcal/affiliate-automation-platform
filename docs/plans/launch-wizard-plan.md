@@ -55,8 +55,42 @@ Run on 27 and 28 December 2026 on scratch databases. Each change was made to a c
 | S18 | A dropshipping brand may hold an affiliate account | Yes |
 | S19 | Account changes are not audited | Yes |
 
+## Phase 2: differences from the plan
+
+- Step 5 runs as ASSISTED, not AUTO: no official source supplies all the figures, so a person enters the missing ones.
+- The minimum score for a recommendation is 40 out of 100 and the scales behind each figure are starting values; both live in `scoring_configs`.
+- Fixed from phase 1: a step's first save now starts in its highest mode instead of GUIDED.
+
+## Phase 2: protections proved to fail when removed
+
+Run on 28 December 2026.
+
+| # | Protection removed | Caught |
+| --- | --- | --- |
+| S20 | Incomplete search weights are accepted | Yes |
+| S21 | A figure without a source is accepted | Yes |
+| S22 | Impossible figures are accepted | Yes |
+| S23 | A check may be answered without a source | Yes |
+| S24 | A found reason does not stop approval | Yes |
+| S25 | Unanswered checks do not stop approval | Yes |
+| S26 | A product may be created already approved | Yes |
+| S27 | A reason found later leaves the approval | Yes |
+| S28 | Rejection checks can be deleted | Yes |
+| S29 | Another client reads the research | Yes |
+| S30 | A viewer may change the research | Yes |
+| S31 | Approval without the seller's terms | Yes |
+| S32 | A comparison without an approved product | Yes |
+| S33 | A comparison fact without a source | Yes |
+| S34 | An Unknown fact may be confirmed | Yes |
+| S35 | A changed fact stays confirmed | Yes |
+| S36 | Checks are not audited | Yes |
+
 ## Known limits
 
+- The database enforces the four rejection checks. The 60% information limit and the minimum score are enforced by the wizard only: an owner or operator can still approve a checked product with a low score on the Offers tab.
+- The app cannot tell whether a source really says what was entered. It records the page, so a person can check.
+- Steps 4 to 6 were tested with invented products, not with a real marketplace paste.
+- The niche warnings look for common risky words and can miss others.
 - The account name check catches emails, long numbers, PAN-shaped values and common key prefixes. It cannot recognise every private value.
 - Platform figures are as published on 27 December 2026. The ratings (good, fair, hard) are our own reading.
 - The ClickBank connection check has been tested only for its failure path. The success path needs a real key.

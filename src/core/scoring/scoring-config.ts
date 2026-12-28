@@ -50,6 +50,8 @@ export async function loadScoringConfig(
 ): Promise<ScoringConfig> {
   const { data, error } = await supabase.from("scoring_configs").select("*");
   if (error) throw new Error(`Could not load the scoring configuration: ${error.message}`);
-  const row = pickConfigRow((data ?? []) as ScoringConfigRow[], clientId, brandId);
+  // The "search" profile (0015) belongs to the affiliate launch wizard. Before 0015 there is no profile column.
+  const rows = ((data ?? []) as (ScoringConfigRow & { profile?: string })[]).filter((r) => (r.profile ?? "paid") === "paid");
+  const row = pickConfigRow(rows, clientId, brandId);
   return row ? configFromRow(row) : DEFAULT_CONFIG;
 }

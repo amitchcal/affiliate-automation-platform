@@ -19,6 +19,17 @@ Plan, decisions and proof that each protection works: `docs/plans/launch-wizard-
 
 Apply: run `0013_wizard.sql`, then `0014_platforms.sql`, then `supabase/verify_wizard.sql` (eight rows "ok" and one of information). They need 0001 to 0012 first.
 
+## Affiliate launch wizard, phase 2 (AW-08 to AW-10)
+
+| File | What it does | Stories |
+| --- | --- | --- |
+| `supabase/migrations/0015_research.sql` | Search scoring profile; sourced figures; four rejection checks that block and withdraw approval; the comparison; all-or-nothing saves | AW-08 to AW-10, C-08 |
+| `src/modules/affiliate/research/` | Reading pasted tables, the search score, prepared prompts, the comparison, the saves | AW-08 to AW-10 |
+| `src/modules/affiliate/screens/research/` | Steps 4, 5 and 6 | AW-08 to AW-10 |
+| `supabase/tests/research_rules.sql`, `src/modules/affiliate/research/research.test.ts`, `e2e/wizard-research.spec.ts` | Tests | AW-08 to AW-10 |
+
+Apply: run `0015_research.sql` after 0014, then `supabase/verify_research.sql` (seven rows "ok" and one of information).
+
 ## Batch 2: go-live gate (S-01) and email sign-up (S-08)
 
 Plan: `docs/plans/batch-2-plan.md`. Sabotage report: `docs/plans/batch-2-sabotage-report.md`.

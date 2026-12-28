@@ -83,7 +83,8 @@ export default async function OffersPage({
           <h2 id="offers">Offers</h2>
           <p className="lede">
             Ranked best first. A paid click is expected to cost about ${config.expectedCostPerClick.toFixed(2)} for
-            this brand.
+            this brand. This score is for paid advertisements; the launch wizard scores the same products for a review site
+            that relies on search.
           </p>
         </div>
         {offers.length === 0 ? (

@@ -3,12 +3,14 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { DraftResult } from "@/core/wizard/AutoSaveForm";
-import { loadSteps, saveStep } from "@/core/wizard/store";
+import { loadSteps } from "@/core/wizard/store";
+import { MODE_LABELS } from "@/core/wizard/wizard";
 import { createClient } from "@/core/supabase/server";
 import { requireAffiliate } from "@/modules/affiliate/guard";
 import { isAccountStatus, isRejectionReason, publicNameProblem } from "@/modules/affiliate/platforms/account";
 import { checkConnection } from "@/modules/affiliate/results/clickbank";
 import { profileProblems, readProfile } from "./profile";
+import { saveStep } from "./save";
 import { AFFILIATE_STEPS } from "./steps";
 
 /**
@@ -64,7 +66,7 @@ export async function switchMode(formData: FormData) {
   const refusal = await saveStep(supabase, brandId, step!.key, { mode });
   revalidatePath(path(brandId), "layout");
   if (refusal) go(path(brandId, step!.key), "error", refusal);
-  go(path(brandId, step!.key), "notice", mode === step!.modes[0] ? "Back to automatic." : "Follow the instructions below. Your answers are kept.");
+  go(path(brandId, step!.key), "notice", mode === step!.modes[0] ? `Back to ${MODE_LABELS[mode!].label}. Your answers are kept.` : "Follow the instructions below. Your answers are kept.");
 }
 
 /** AW-05: the person's choice of platform, whether or not it was the recommended one. */

@@ -264,9 +264,9 @@ Added 27 December 2026, approved by the owner. All stories apply to affiliate ma
 | AW-05 | As a beginner, I want one platform recommendation, so that I do not have to research networks. | Must | Built (phase 1) | Every comparison point shows a value with source and date, or Unknown; one platform is recommended with reasons. |
 | AW-06 | As a beginner, I want help opening an account, so that I am approved. | Must | Built (phase 1) | Four statuses work; rejection shows advice; no field asks for a password, tax, bank or identity detail. |
 | AW-07 | As the owner, I want to add a platform by form, so that no code is needed. | Must | Built (phase 1) | A platform saved in the form appears in Steps 2 and 3 in GUIDED mode without a deployment. |
-| AW-08 | As a beginner, I want niche ideas and candidate products, so that I have real options. | Must | Phase 2 | Pasted figures are read into candidates; unreadable rows are listed, not dropped. |
-| AW-09 | As a beginner, I want an honest score, so that I do not waste money. | Must | Phase 2 | Each factor shows value, source, date and reason; missing shows Unknown and lowers confidence; rejection rules override the score. |
-| AW-10 | As a beginner, I want rivals compared, so that readers can decide. | Must | Phase 2 | At least three rivals; every fact has a source link. |
+| AW-08 | As a beginner, I want niche ideas and candidate products, so that I have real options. | Must | Built (phase 2) | Pasted figures are read into candidates; unreadable rows are listed, not dropped. |
+| AW-09 | As a beginner, I want an honest score, so that I do not waste money. | Must | Built (phase 2) | Each factor shows value, source, date and reason; missing shows Unknown and lowers confidence; rejection rules override the score. |
+| AW-10 | As a beginner, I want rivals compared, so that readers can decide. | Must | Built (phase 2) | At least three rivals; every fact has a source link. |
 | AW-11 | As a beginner, I want safe brand names, so that the site can grow. | Must | Phase 3 | Ten names with availability or Unknown; a known seller's brand or misspelling is refused. |
 | AW-12 | As a beginner, I want a complete review site, so that I need no designer. | Must | Phase 3 | All pages exist; design from the niche; sitemap, valid schema, titles and descriptions. |
 | AW-13 | As the owner, I want publishing blocked on any failure, so that my accounts are safe. | Must | Phase 3 | Each failure names the rule, the text and the fix; the database refuses to publish without a current pass. |

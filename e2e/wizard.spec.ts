@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { alert, dbAs, IDS, notice, postForm, serverFormFields, signIn, snap, sqlOnTestDatabase } from "./support/helpers";
 
 /**
- * The launch wizard, Phase 1 (AW-01 to AW-07). The tests share one new brand,
+ * The launch wizard, Steps 1 to 3 (AW-01 to AW-07). Steps 4 to 6 are in wizard-research.spec.ts. The tests share one new brand,
  * started in the first test through the screens, as a beginner would.
  */
 test.describe.configure({ mode: "serial" });
@@ -112,6 +112,8 @@ test("a platform that needs a live site moves the account step after Publish", a
   await expect(notice(page)).toContainText("your account step now comes after Publish");
   const order = await steps(page).locator("li").evaluateAll((items) => items.map((li) => li.getAttribute("data-step")));
   expect(order.indexOf("account")).toBe(order.indexOf("publish") + 1);
+  // Saving a choice does not lower the step's mode.
+  await expect(step(page, "platform")).toContainText("Done, AUTO");
   await expect(step(page, "account")).toHaveAttribute("data-state", "locked");
 });
 
@@ -153,9 +155,9 @@ test("AW-06, AW-03: the account guide, a rejection with advice, no private detai
   await expect(step(page, "account")).toHaveAttribute("data-state", "done");
   await snap(page, "wizard-4-approved");
 
-  // Everything built is finished: the wizard says so instead of looping.
+  // The wizard goes on to the next unfinished step.
   await page.goto(wizard);
-  await expect(page.getByText("You have finished every step that is built so far.")).toBeVisible();
+  await expect(page).toHaveURL(new RegExp(`${wizard}/discovery$`));
 });
 
 test("AW-07: the owner adds a platform by form, and it appears in Steps 2 and 3 in GUIDED mode", async ({ page }) => {

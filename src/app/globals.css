@@ -156,3 +156,13 @@ details[open] > summary { margin-bottom: 12px; }
   .tabs { overflow-x: auto; overflow-y: hidden; }
   .tabs a { white-space: nowrap; margin-bottom: 0; }
 }
+
+/* Launch wizard, Steps 4 to 6 */
+.wizard textarea { font-weight: 400; }
+.wizard .tag { white-space: nowrap; }
+textarea.short { min-height: 150px; }
+textarea.tiny { min-height: 72px; }
+.compare { min-width: 760px; }
+.compare th[scope="col"] { min-width: 150px; }
+.confirm { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+tr[data-verdict] .score { font-size: 1.5rem; }

@@ -104,7 +104,7 @@ authenticator app on their phone. The code changes every 30 seconds.
 ## The launch wizard
 
 A new brand needs only a working name. The launch wizard then leads an affiliate brand through 12 steps, from a
-profile to a live, tracked site. Steps 1 to 3 work today; the rest are listed and marked "Not built yet".
+profile to a live, tracked site. Steps 1 to 6 work today; the rest are listed and marked "Not built yet".
 
 - **Saving.** Answers save as they are typed. Closing the browser loses nothing, and the wizard reopens at the first
   unfinished step on any device.
@@ -115,6 +115,13 @@ profile to a live, tracked site. Steps 1 to 3 work today; the rest are listed an
   platform with a form; no code is needed.
 - **Accounts.** Step 3 guides a person through opening the account on the platform's own site and records only its status
   and public name. Passwords, tax, bank and identity details are never asked for.
+- **Products.** Step 4 prepares the questions to ask an AI assistant and reads its answer. Lines it cannot read are listed
+  with the reason, never dropped.
+- **Scores.** Step 5 scores each product out of 100 for a site that relies on search. Every point shows its source, date
+  and reason. A missing figure is "Unknown", never guessed. With less than 60% known, nothing is recommended. Four reasons
+  to reject (banned traffic, unproven claims, counterfeit, serious complaints) beat any score.
+- **Rivals.** Step 6 sets the product beside three to five alternatives. A pasted fact stays "Not confirmed" until a person
+  opens its source.
 
 ---
 

@@ -32,13 +32,17 @@ export async function saveStep(
   brandId: string,
   stepKey: string,
   change: StepChange,
+  /** The step's highest mode, for its first save. Without it a new step would start in the database's default, GUIDED. */
+  firstMode: StepMode,
 ): Promise<string | null> {
   // The client is read from the brand, never taken from the request.
   const { data: brand } = await supabase.from("brands").select("client_id").eq("id", brandId).maybeSingle();
   if (!brand) return "That brand was not found.";
+  const { data: saved } = await supabase.from("wizard_steps").select("step_key").eq("brand_id", brandId).eq("step_key", stepKey).maybeSingle();
+  const start = saved ? {} : { mode: firstMode };
   const { data, error } = await supabase
     .from("wizard_steps")
-    .upsert({ brand_id: brandId, client_id: brand.client_id, step_key: stepKey, ...change }, { onConflict: "brand_id,step_key" })
+    .upsert({ brand_id: brandId, client_id: brand.client_id, step_key: stepKey, ...start, ...change }, { onConflict: "brand_id,step_key" })
     .select("step_key");
   if (error?.code === "42501" || (!error && data?.length === 0)) return SAVE_REFUSED;
   if (error) {
