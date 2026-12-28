@@ -23,8 +23,8 @@ export default async function WizardHome({ params, searchParams }: WizardPagePro
         </p>
       ) : (
         <p className="panel">
-          You have finished every step that is built so far. Choosing a brand and building the site come next. Your approved
-          product is on the <Link href={`/brands/${brandId}/offers`}>Offers</Link> tab.
+          You have finished every step that is built so far. The search plan and tracking come next.
+          Clicks and sales already show on the <Link href={`/brands/${brandId}/results`}>Results</Link> tab.
         </p>
       )}
     </WizardFrame>

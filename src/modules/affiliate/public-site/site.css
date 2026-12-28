@@ -35,3 +35,64 @@
 .signup form { display: grid; gap: 10px; max-width: 520px; }
 .signup .consent { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Parts shared by every site (AW-12, AW-15). */
+.site .skip { position: absolute; left: -10000px; }
+.site .skip:focus { left: 16px; top: 8px; background: #fff; padding: 8px 12px; z-index: 1; }
+.site .table { overflow-x: auto; margin: 0 0 24px; }
+.site table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+.site th, .site td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-top: 1px solid #e3e8ef; min-width: 128px; }
+.site thead th, .site thead td { border-top: 0; }
+.site figure { margin: 0 0 24px; }
+.site figure img { display: block; max-width: 100%; height: auto; }
+.site figcaption { font-size: 0.85rem; margin-top: 8px; }
+
+/* Sites built by the launch wizard: a specialist magazine. The colours and
+   typefaces come from the theme (build/themes.ts). */
+.site[data-themed] { background: var(--paper); color: var(--site-text); font-family: var(--body); font-size: 18px; line-height: 1.65; }
+.site[data-themed] .wrap { max-width: 1080px; padding: 0 24px; }
+.site[data-themed] a { color: var(--accent); }
+.site[data-themed] a:hover { text-decoration-thickness: 2px; }
+.site[data-themed] :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.site[data-themed] h1, .site[data-themed] h2, .site[data-themed] h3 { font-family: var(--head); color: var(--site-ink); font-weight: 600; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.site[data-themed] h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); line-height: 1.06; margin: 0 0 16px; max-width: 18ch; text-wrap: balance; }
+.site[data-themed] h2 { font-size: 1.6rem; line-height: 1.2; margin: 48px 0 12px; }
+.site[data-themed] h3 { font-size: 1.2rem; margin: 32px 0 8px; }
+.site[data-themed] .site-header { border-bottom: 3px solid var(--site-ink); }
+.site[data-themed] .site-header .wrap { flex-wrap: wrap; padding-top: 20px; padding-bottom: 16px; }
+.site[data-themed] .name { font-family: var(--head); font-size: 1.6rem; font-weight: 700; color: var(--site-ink); }
+.site[data-themed] nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+.site[data-themed] nav a { font-size: 0.95rem; color: var(--site-text); text-decoration: none; padding: 4px 0; }
+.site[data-themed] nav a:hover { text-decoration: underline; }
+.site[data-themed] main { padding: 56px 0 80px; }
+.site[data-themed] .standfirst { font-size: 1.25rem; line-height: 1.5; color: var(--site-text); max-width: 56ch; }
+.site[data-themed] .disclosure { background: none; border: 0; border-top: 1px solid var(--site-muted); border-radius: 0; padding: 12px 0 0; margin: 0 0 32px; font-size: 0.9rem; color: var(--site-muted); max-width: 68ch; }
+.site[data-themed] .button { background: var(--accent); color: #fff; border-radius: 4px; padding: 14px 24px; font-weight: 650; }
+.site[data-themed] .button:hover { background: var(--site-ink); }
+.site[data-themed] .cta-note, .site[data-themed] .fine, .site[data-themed] figcaption { color: var(--site-muted); }
+.site[data-themed] article { display: grid; grid-template-columns: minmax(0, 1fr); }
+.site[data-themed] .prose > * { max-width: 68ch; }
+.site[data-themed] .prose > .table { max-width: none; }
+.site[data-themed] th, .site[data-themed] td { border-top-color: var(--site-muted); }
+.site[data-themed] thead td { border-bottom: 3px solid var(--site-ink); }
+.site[data-themed] thead th { font-family: var(--head); color: var(--site-ink); border-bottom: 3px solid var(--site-ink); }
+.site[data-themed] .ownnote { background: var(--raised); border-left: 4px solid var(--accent); padding: 20px 24px; margin: 32px 0; }
+.site[data-themed] .ownnote-head { font-family: var(--head); font-weight: 650; color: var(--site-ink); margin-bottom: 8px; }
+.site[data-themed] .ownnote > :last-child { margin-bottom: 0; }
+.site[data-themed] .ownnote figure { margin-top: 16px; }
+.site[data-themed] .howweknow { border-top: 3px solid var(--site-ink); padding-top: 12px; margin-top: 48px; font-size: 0.95rem; max-width: 68ch; }
+.site[data-themed] .contents { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; align-items: start; }
+.site[data-themed] .toc h2 { margin: 0 0 8px; font-size: 1.2rem; padding-bottom: 12px; border-bottom: 3px solid var(--site-ink); }
+.site[data-themed] .toc ul { list-style: none; padding: 0; margin: 0; }
+.site[data-themed] .toc li { padding: 16px 0; margin: 0; border-bottom: 1px solid var(--site-muted); }
+.site[data-themed] .toc h3 { margin: 0 0 4px; font-size: 1.2rem; line-height: 1.3; }
+.site[data-themed] .toc h3 a { color: var(--site-ink); text-decoration: none; }
+.site[data-themed] .toc h3 a:hover { color: var(--accent); text-decoration: underline; }
+.site[data-themed] .toc p { margin: 0; font-size: 0.95rem; }
+.site[data-themed] .site-footer { border-top: 1px solid var(--site-muted); color: var(--site-muted); }
+.site[data-themed] .site-footer a { color: var(--site-text); }
+@media (max-width: 800px) {
+  .site[data-themed] .contents { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .site[data-themed] main { padding: 36px 0 56px; }
+  .site[data-themed] { font-size: 17px; }
+}

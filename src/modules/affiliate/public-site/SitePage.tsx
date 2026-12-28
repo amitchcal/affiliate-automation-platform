@@ -1,46 +1,38 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { renderMarkdown } from "@/core/content/markdown";
-import { getBrand, getPage, siteBase } from "@/modules/affiliate/site/public-site";
+import { scriptJson, structuredData } from "@/modules/affiliate/build/seo";
+import { getBrand, getPage, getSite, isPreview, siteBase } from "@/modules/affiliate/site/public-site";
+import { PageArticle } from "./PageArticle";
 
 type Params = Promise<{ host: string; slug: string }>;
 
+/** Titles, descriptions and the one address to index (AW-12). A preview is never indexed. */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { host, slug } = await params;
-  const page = await getPage(decodeURIComponent(host), slug);
-  return page ? { title: page.title, description: page.summary ?? undefined } : {};
+  const { host: rawHost, slug } = await params;
+  const host = decodeURIComponent(rawHost);
+  const [page, site, preview] = await Promise.all([getPage(host, slug), getSite(host), isPreview()]);
+  if (!page) return {};
+  const title = page.meta_title || page.title;
+  const description = page.meta_description || page.summary || undefined;
+  return {
+    title, description,
+    ...(preview ? { robots: { index: false, follow: false } } : { alternates: { canonical: `https://${site.main_host ?? host}/${slug}` }, openGraph: { title, description, type: "article" as const } }),
+  };
 }
 
 export default async function SitePage({ params }: { params: Params }) {
   const { host: rawHost, slug } = await params;
   const host = decodeURIComponent(rawHost);
-  const [brand, page, base] = await Promise.all([getBrand(host), getPage(host, slug), siteBase(host)]);
+  const [brand, page, base, site] = await Promise.all([getBrand(host), getPage(host, slug), siteBase(host), getSite(host)]);
   if (!brand || !page) notFound();
-
-  const ctaHref = page.cta_link ? `${base}/go/${page.cta_link}?from=${encodeURIComponent(page.slug)}` : undefined;
-  const html = renderMarkdown(page.body, { ctaHref });
-
+  const data = structuredData({
+    host: site.main_host ?? host, brand: brand.name,
+    page: { slug: page.slug, title: page.title, description: page.meta_description || page.summary || "", type: page.page_type ?? page.kind, published_at: page.published_at, body: page.body },
+  });
   return (
-    <article>
-      <h1>{page.title}</h1>
-      {/* The disclosure is added by the template, so an offer page cannot be published without it. */}
-      {page.kind === "offer" ? (
-        <p className="disclosure">
-          <strong>Disclosure:</strong> {brand.name} earns a commission if you buy through the links on this page, at
-          no extra cost to you. {brand.name} is an independent affiliate; this is not the seller's official website.{" "}
-          <Link href={`${base}/affiliate-disclosure`}>Read our full disclosure</Link>.
-        </p>
-      ) : null}
-      {page.summary && page.kind !== "standard" ? <p className="standfirst">{page.summary}</p> : null}
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-      {page.kind === "article" ? (
-        <p className="fine">
-          Some pages on this site contain affiliate links.{" "}
-          <Link href={`${base}/affiliate-disclosure`}>Read our disclosure</Link>. This article is general information,
-          not professional advice.
-        </p>
-      ) : null}
-    </article>
+    <>
+      <PageArticle page={page} brand={brand.name} base={base} ctaHref={page.cta_link ? `${base}/go/${page.cta_link}?from=${encodeURIComponent(page.slug)}` : undefined} />
+      {page.kind !== "standard" ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: scriptJson(data) }} /> : null}
+    </>
   );
 }

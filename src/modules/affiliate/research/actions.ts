@@ -1,11 +1,7 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import type { FormResult } from "@/core/components/KeepForm";
-import { createClient } from "@/core/supabase/server";
-import { loadSteps } from "@/core/wizard/store";
-import { requireAffiliate } from "@/modules/affiliate/guard";
+import { go, open, refuse, text, today, type Opened } from "@/modules/affiliate/wizard/action-tools";
 import { saveStep } from "@/modules/affiliate/wizard/save";
 import { parseCandidates, readCandidate } from "./candidates";
 import { comparisonProblems, parseComparison } from "./comparison";
@@ -25,25 +21,6 @@ import { isHttps } from "./table";
  */
 
 const MINIMUM_CANDIDATES = 3;
-const today = () => new Date().toISOString().slice(0, 10);
-const refuse = (...problems: string[]): FormResult => ({ problems });
-const text = (formData: FormData, name: string) => String(formData.get(name) ?? "").trim();
-
-async function open(formData: FormData) {
-  const brandId = text(formData, "brand_id");
-  const supabase = await createClient();
-  await requireAffiliate(supabase, brandId);
-  const steps = await loadSteps(supabase, brandId);
-  const answers = (key: string) => steps.find((row) => row.step_key === key)?.answers ?? {};
-  const isDone = (key: string) => steps.some((row) => row.step_key === key && row.status === "done");
-  return { brandId, supabase, answers, isDone };
-}
-type Opened = Awaited<ReturnType<typeof open>>;
-
-function go(brandId: string, step: string, kind: "notice" | "error", message: string): never {
-  revalidatePath(`/brands/${brandId}`, "layout");
-  redirect(`/brands/${brandId}/wizard${step ? `/${step}` : ""}?${kind}=${encodeURIComponent(message)}`);
-}
 
 /** The offer named in the form, only if it is one of this brand's candidates. */
 async function candidate({ supabase, brandId }: Opened, formData: FormData) {

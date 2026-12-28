@@ -207,7 +207,7 @@ test("AW-10: rivals from a paste stay unconfirmed until each source is opened, t
   await expect(page.locator("[data-problems]")).toHaveCount(0);
   await page.getByRole("button", { name: "Finish the comparison" }).click();
   await expect(notice(page)).toHaveText("Comparison finished.");
-  await expect(page.getByText("You have finished every step that is built so far.")).toBeVisible();
+  await expect(page).toHaveURL(/\/wizard\/brand/); // on to Step 7
   await expect(step(page, "comparison")).toHaveAttribute("data-state", "done");
 
   // Removing a rival leaves too few, so the step opens again.

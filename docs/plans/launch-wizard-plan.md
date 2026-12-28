@@ -85,8 +85,55 @@ Run on 28 December 2026.
 | S35 | A changed fact stays confirmed | Yes |
 | S36 | Checks are not audited | Yes |
 
+## Phase 3: differences from the plan
+
+- `aff_original_notes` replaces the planned `aff_test_records`: a dated observation counts as original too, and only a test needs evidence. `aff_images` was added; pictures are shrunk in the browser (which also drops their location data) and kept in the database, so no storage service is needed.
+- The About page is an ordinary page with a prepared draft. No legal template was changed.
+- Step 10 runs as ASSISTED: the DNS records and Google Search Console are the owner's to do.
+- The gate applies to sites with wizard pages only. A site made by hand on the Site and links tab keeps its earlier rules.
+- The disclosure on articles moved from the bottom of the page to the top, for every site (C10).
+- The Hostinger trial (D7) is the owner's to run: `docs/hosting-trial.md`.
+
+## Phase 3: protections proved to fail when removed
+
+Run on 28 December 2026.
+
+| # | Protection removed | Caught |
+| --- | --- | --- |
+| S37 | A name is called free without a source | Yes |
+| S38 | The domain may use a seller's or rival's name | Yes |
+| S39 | A live site's domain may be changed | Yes |
+| S40 | A page may be created already published | Yes |
+| S41 | An SVG, which can carry scripts, is accepted as a picture | Yes |
+| S42 | A licensed picture needs no licence | Yes |
+| S43 | A test needs no evidence | Yes |
+| S44 | A note may be dated in the future | Yes |
+| S45 | A note or picture on a published page may be removed | Yes |
+| S46 | Another client reads names, notes and pictures | Yes |
+| S47 | A viewer may add names | Yes |
+| S48 | Visitors can fetch a picture no page shows | Yes |
+| S49 | A viewer may change the look | Yes |
+| S50 | A page is published without a current pass | Yes |
+| S51 | Text that was not checked is published | Yes |
+| S52 | A run with findings counts as a pass | Yes |
+| S53 | A pass survives a change to the site | Yes |
+| S54 | The result of an old snapshot is recorded | Yes |
+| S55 | Signed-in people record their own result | Yes |
+| S56 | Pages are published unread | Yes |
+| S57 | A viewer may publish | Yes |
+| S58 | A viewer reads the full snapshot | Yes |
+| S59 | A site goes live without the check | Yes |
+| S60 | Another client reads the results | Yes |
+| S61 | Hand-made sites are caught by the gate | Yes |
+
 ## Known limits
 
+- The registry is asked about .com and .net names only; others show Unknown. The real registry has not been called from the application, only read by hand; the tests use prepared answers.
+- The name check knows the product, its rivals, the platforms and about 55 famous brands. It is not a trademark search; the owner does that and ticks a box.
+- The compliance check reads wording and structure. It cannot judge truth, and it is not legal advice.
+- The boxes "I own this domain", "I submitted it" and "This really happened" rest on the owner's word.
+- Each approved product has its own review, comparison and guide; the wizard builds a site around one product at a time.
+- No site has been published from the hosted project. The first real publication needs the application deployed (`docs/hosting-trial.md`).
 - The database enforces the four rejection checks. The 60% information limit and the minimum score are enforced by the wizard only: an owner or operator can still approve a checked product with a low score on the Offers tab.
 - The app cannot tell whether a source really says what was entered. It records the page, so a person can check.
 - Steps 4 to 6 were tested with invented products, not with a real marketplace paste.

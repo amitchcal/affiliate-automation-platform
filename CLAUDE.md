@@ -2,7 +2,7 @@
 
 This file gives Claude Code the context for this repository. Read it before making changes. It records what the product is, what has been decided, what is built, and how work is expected to be done.
 
-Last updated: 28 December 2026, after phase 2 of the affiliate launch wizard (branch `feature/affiliate-launch-wizard`, from `batch-2`; built and tested locally). Batches 1 and 2 are not recorded as applied to the hosted project; increment 5 still awaits the owner's walkthrough.
+Last updated: 28 December 2026, after phase 3 of the affiliate launch wizard (branch `feature/affiliate-launch-wizard`, from `batch-2`; built and tested locally). Batches 1 and 2 are not recorded as applied to the hosted project; increment 5 still awaits the owner's walkthrough.
 
 ## What this product is
 
@@ -114,6 +114,7 @@ Do not put a product's price on a page. Link to the seller for the current price
 | Batch 2 | Go-live gate (S-01, 0010): hosts proven by a DNS check (lookups only; the result written by the server with the service role), one verified row per host across clients, draft/live/offline sites with a launch checklist enforced by `go_live`, exact host matching, Links-only hosts, previews for members of the client only, live standard pages cannot be unpublished. Email sign-up (S-08, 0011, 0012): per-site switch (off by default), exact consent wording and version stored, no IP addresses, viewers see counts only, deletion leaves no address; Privacy Policy template version 2 reaching brands only through Update from template | Built and tested on the local stack; `docs/plans/batch-2-plan.md` and `docs/plans/batch-2-sabotage-report.md`. 0010 to 0012 not applied on Supabase. Real sign-ups wait for batch 16 (confirmation email, consent and policy version 2) and the per-visitor rate limit. |
 | Launch wizard, phase 1 | Wizard engine in core with saved state, locks, resume and mode fallback; brands started from a name, without a domain; affiliate platforms as data with sources (0013, 0014); Steps 1 to 3; Add platform form (AW-01 to AW-07) | Built and tested; plan and proof in `docs/plans/launch-wizard-plan.md`. 0013 and 0014 not applied on Supabase. ClickBank connection check untested with a real key. |
 | Launch wizard, phase 2 | Steps 4 to 6 (0015): niche and candidates from a paste or a form (AW-08), a search-traffic score with sources, confidence and four rejection checks (AW-09), a sourced comparison with rivals (AW-10); weights editable per brand (C-08) | Built and tested: 264 unit tests, 15 database suites, 74 end-to-end tests. 0015 not applied on Supabase. |
+| Launch wizard, phase 3 | Steps 7 to 10 (0016, 0017): brand names with a registry lookup (AW-11), a ten-page review site with five looks, sitemap and structured data (AW-12), a compliance gate on publishing (AW-13), approve and go live (AW-14), original notes and pictures (AW-15) | Built and tested: 312 unit tests, 16 database suites, 83 end-to-end tests. 0016 and 0017 not applied on Supabase; no real site published yet. |
 
 ### Layout
 
@@ -122,15 +123,16 @@ supabase/migrations/   0001_core.sql, 0002_seed_first_client.sql, 0003_site.sql,
                        0005_modules_and_test_brands.sql, 0006_client_consistency.sql, 0007_privacy_template_wording.sql,
                        0008_invitations.sql, 0009_two_factor.sql, 0010_sites_and_domains.sql,
                        0011_subscribers_and_consent.sql, 0012_privacy_template_signup.sql,
-                       0013_wizard.sql, 0014_platforms.sql, 0015_research.sql
+                       0013_wizard.sql, 0014_platforms.sql, 0015_research.sql,
+                       0016_site_build.sql, 0017_compliance_gate.sql
 supabase/tests/        access_rules.sql, site_rules.sql, results_rules.sql, consistency_rules.sql, module_rules.sql,
                        privacy_template_rules.sql, invitation_rules.sql, two_factor_rules.sql,
                        site_launch_rules.sql, subscriber_rules.sql, privacy_signup_rules.sql,
-                       wizard_rules.sql, platform_rules.sql, research_rules.sql,
+                       wizard_rules.sql, platform_rules.sql, research_rules.sql, site_build_rules.sql,
                        local_bootstrap.sql, local_grants.sql, local_sites.sql (test-only; refuses outside map_test_ databases)
 supabase/verify*.sql   checks to run in the Supabase SQL editor: verify, verify_site, verify_results, verify_modules, verify_consistency,
                        verify_privacy, verify_invitations, verify_two_factor, verify_sites, verify_subscribers, verify_privacy_signup,
-                       verify_wizard, verify_research
+                       verify_wizard, verify_research, verify_site_build
 supabase/recovery/     remove_two_factor.sql: lost-authenticator fallback, for the Supabase SQL editor only
 supabase/email-templates/  invitation and sign-in email texts, pasted into the Supabase dashboard
 scripts/test-db.sh     runs the database tests on a local PostgreSQL (or in a postgres:16 Docker container)
@@ -165,7 +167,7 @@ src/middleware.ts      routing by domain, and sessions
 ```bash
 npm install
 npm run test:all    # every test; needs Docker Desktop running. Run before handing work over
-npm test            # unit tests (264)
+npm test            # unit tests (312)
 npm run typecheck
 npm run build
 npm run dev
@@ -186,7 +188,7 @@ CLICKBANK_API_KEY=<ClickBank API key>  # temporary; per-brand credentials go in 
                                        # The connection row with secret_ref 'env:CLICKBANK_API_KEY' names the one client this key belongs to.
 ```
 
-The service role key is used for one thing: sending invitation emails (`src/core/supabase/admin.ts`, server only), after the database has accepted the invitation. It is read from `SUPABASE_SERVICE_ROLE_KEY`, a server-only variable set in Vercel by the owner, never `NEXT_PUBLIC_`, never committed, never in chat. The test build is scanned to prove it is not in any built file.
+The service role key is used for three things (`src/core/supabase/admin.ts`, server only), each after the database has accepted the signed-in person's request: sending invitation emails, recording a domain check (S-01), and recording a compliance check (AW-13). It is read from `SUPABASE_SERVICE_ROLE_KEY`, a server-only variable set in Vercel by the owner, never `NEXT_PUBLIC_`, never committed, never in chat. The test build is scanned to prove it is not in any built file.
 
 ### How the public site is served
 
@@ -221,6 +223,9 @@ The service role key is used for one thing: sending invitation emails (`src/core
 - A platform's figure or rule needs a source link and date, or it is Unknown. AUTO needs an adapter in code. Only the owner changes platforms. An account record refuses values that look like an email, a long number, a PAN or a key (0014).
 - Every research figure and comparison fact needs a source link and date, or it is Unknown; an Unknown fact cannot be confirmed (0015).
 - A wizard product cannot be approved while any of its four rejection checks is open or found, by any screen; one found later rejects it. Checks cannot be deleted. Nobody signed in can create a product already approved (0015).
+- A brand's domain cannot contain the name of its approved product, that product's seller, a compared rival, or a platform, and cannot change while its site is live (0016).
+- Nobody signed in can create a page that is already published. Original notes and pictures are never edited, and cannot be removed while a published page shows them (0016).
+- A site built by the wizard publishes a page, or goes live, only with a current compliance pass: recorded by the server, with no findings, for exactly the content now in the site. What is published is the draft that was checked, and all pages are named as read (0017).
 - Changes to configuration, offers, rules, connections, page publishing, invitations, and two-factor sign-in are written to `audit_log`, which cannot be updated or deleted.
 
 ## Offer scoring
@@ -278,7 +283,7 @@ The story bank of 13 October 2026 in `docs/user-stories.md` adds the dropshippin
 | O-05 | Select and approve offers before content | Must | Done |
 | O-06 | Tracked link per channel and variant | Must | Done |
 | S-01 | Site per brand on its own domain | Must | Built (batch 2): proven domains, go-live gate, exact hosts; tested locally. 0010 not applied on Supabase; brands still created in SQL until W-01 |
-| S-02 | Agent drafts the offer page | Must | Not started: pages are written by hand from a starter |
+| S-02 | Agent drafts the offer page | Must | Partial: the wizard prepares drafts and prompts; the owner runs them in his own assistant |
 | S-03 | Draft, approve, publish flow with preview | Must | Done |
 | S-04 | Standard pages exist before offer pages publish | Must | Done |
 | S-05 | Home page lists active offers | Must | Done |
@@ -292,7 +297,7 @@ The story bank of 13 October 2026 in `docs/user-stories.md` adds the dropshippin
 | K-02 | Static ad designs from the brand design system | Must | Not started (Slice 2) |
 | K-03 | Generated images through a connected tool | Should | Not started |
 | K-04 | Short video creatives | Could | Not started |
-| K-05 | Compliance check on every creative and page | Must | Partial: wording check on pages; not yet on ads or platform policy |
+| K-05 | Compliance check on every creative and page | Must | Partial: wording check on pages, and a full site check with stored results for wizard sites (0017); not yet on ads |
 | K-06 | Creative library | Should | Not started |
 | M-01 | Connect a Meta ad account by partner access | Must | Not started (Slice 2) |
 | M-02 | Agent drafts a paused campaign | Must | Not started (Slice 2) |
@@ -326,7 +331,7 @@ The story bank of 13 October 2026 in `docs/user-stories.md` adds the dropshippin
 
 ## What to build next
 
-The owner moved the affiliate launch wizard ahead on 27 December 2026: phases 3 and 4 in `docs/plans/launch-wizard-plan.md`, each after his go-ahead. Otherwise follow "Build order" in the architecture section and the release plan in `docs/user-stories.md`. The earlier affiliate-only order (drafting agent as increment 5, management screens as increment 6) is replaced: the drafting agent and offer rules screen are now release R3, and Meta campaigns are R8.
+The owner moved the affiliate launch wizard ahead on 27 December 2026: phase 4 in `docs/plans/launch-wizard-plan.md`, each after his go-ahead. Otherwise follow "Build order" in the architecture section and the release plan in `docs/user-stories.md`. The earlier affiliate-only order (drafting agent as increment 5, management screens as increment 6) is replaced: the drafting agent and offer rules screen are now release R3, and Meta campaigns are R8.
 
 ## Working in batches
 

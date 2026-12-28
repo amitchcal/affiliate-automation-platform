@@ -1,7 +1,7 @@
 import { moveAfter, type WizardStep } from "@/core/wizard/wizard";
 
 /**
- * The affiliate launch path (AW-01). Steps 7 to 12 are listed so the whole
+ * The affiliate launch path (AW-01). Steps 11 and 12 are listed so the whole
  * journey is visible, and are built in later phases.
  */
 export const AFFILIATE_STEPS: WizardStep[] = [
@@ -11,10 +11,10 @@ export const AFFILIATE_STEPS: WizardStep[] = [
   { key: "discovery", title: "Find products", summary: "Choose a niche and list candidate products.", modes: ["assisted", "guided"], requires: ["platform"] },
   { key: "scoring", title: "Score products", summary: "Rank the candidates and approve one.", modes: ["assisted"], requires: ["discovery"] },
   { key: "comparison", title: "Compare with rivals", summary: "Set the chosen product beside three to five real rivals.", modes: ["assisted", "guided"], requires: ["scoring"] },
-  { key: "brand", title: "Brand and domain", summary: "Choose a name for the niche and buy its domain.", modes: ["assisted", "guided"], requires: ["comparison"], comingLater: true },
-  { key: "site", title: "Build the site", summary: "Prepare the review, comparison, guides and legal pages.", modes: ["assisted", "guided"], requires: ["brand"], comingLater: true },
-  { key: "compliance", title: "Compliance check", summary: "Check every page against the platform's rules.", modes: ["auto"], requires: ["site"], comingLater: true },
-  { key: "publish", title: "Publish", summary: "Approve the site and put it on your domain.", modes: ["auto", "guided"], requires: ["compliance"], comingLater: true },
+  { key: "brand", title: "Brand and domain", summary: "Choose a name for the niche and buy its domain.", modes: ["assisted", "guided"], requires: ["comparison"] },
+  { key: "site", title: "Build the site", summary: "Choose the look, and finish the review, comparison, guides and legal pages.", modes: ["assisted", "guided"], requires: ["brand"] },
+  { key: "compliance", title: "Compliance check", summary: "Check every page against the platform's rules.", modes: ["auto"], requires: ["site"] },
+  { key: "publish", title: "Publish", summary: "Approve the site and put it on your domain.", modes: ["assisted"], requires: ["compliance"] },
   { key: "seo", title: "Search plan", summary: "Keywords, checks and a 90-day content calendar.", modes: ["assisted", "guided"], requires: ["publish"], comingLater: true },
   { key: "tracking", title: "Track results", summary: "Clicks, sales, refunds and what to do next.", modes: ["auto", "assisted"], requires: ["publish"], comingLater: true },
 ];

@@ -55,6 +55,7 @@ export const TEST_BRAND_HOSTS = [
   "www.launch-one-e2e.com",
   "launch-two-e2e.com",
   "unknown-e2e.com",
+  "plainreel-e2e.com",
   "launch-one-e2e.com.evil-e2e.com",
 ];
 export const DIST_DIR = ".next-e2e";

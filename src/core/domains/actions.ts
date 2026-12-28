@@ -18,7 +18,7 @@ const NOT_ALLOWED = "Only the owner and operators can add or check domains.";
 
 /** Back to the screen the form came from: a brand's own page, nothing else. */
 function back(returnTo: FormDataEntryValue | null, kind: "notice" | "error", message: string): never {
-  const path = typeof returnTo === "string" && /^\/brands\/[0-9a-f-]{36}(\/[a-z]+)?$/.test(returnTo) ? returnTo : "/clients";
+  const path = typeof returnTo === "string" && /^\/brands\/[0-9a-f-]{36}(\/[a-z]+){0,2}$/.test(returnTo) ? returnTo : "/clients";
   redirect(`${path}?${kind}=${encodeURIComponent(message)}`);
 }
 

@@ -158,7 +158,7 @@ details[open] > summary { margin-bottom: 12px; }
 }
 
 /* Launch wizard, Steps 4 to 6 */
-.wizard textarea { font-weight: 400; }
+.wizard textarea, .wizard input, .wizard select, .wizard legend .hint { font-weight: 400; }
 .wizard .tag { white-space: nowrap; }
 textarea.short { min-height: 150px; }
 textarea.tiny { min-height: 72px; }
@@ -166,3 +166,13 @@ textarea.tiny { min-height: 72px; }
 .compare th[scope="col"] { min-width: 150px; }
 .confirm { display: flex; align-items: center; gap: 6px; font-weight: 400; }
 tr[data-verdict] .score { font-size: 1.5rem; }
+
+/* Launch wizard, Steps 7 to 10 */
+.block { display: block; }
+.looks { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.look { padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; }
+.look:has(input:checked) { outline: 2px solid var(--focus); }
+.lookline { height: 6px; border-radius: 3px; margin-top: 4px; }
+.wizard .rows > li.split { display: flex; }
+.wizard td .tag { white-space: normal; }
+fieldset fieldset.grid, form fieldset.wide.grid { padding: 0; }

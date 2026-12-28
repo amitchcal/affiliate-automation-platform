@@ -16,6 +16,7 @@ export const CHECKLIST_LABELS: Record<string, string> = {
   standard_pages: "Standard pages published",
   privacy_current: "Privacy Policy current (needed for email sign-up)",
   domain: "A verified domain",
+  compliance: "Compliance check passed and every page published",
 };
 
 /** Why an item fails, as the launch checklist shows it. */
@@ -33,6 +34,8 @@ export function checklistReason(item: ChecklistItem): string {
       return item.detail
         ? `The last domain check failed for ${item.detail}. Fix the DNS records and press Check domain.`
         : "No verified domain yet. Add the DNS records below, then press Check domain.";
+    case "compliance":
+      return "Run the compliance check in Step 9 of the launch wizard, then publish the pages in Step 10.";
     default:
       return "This item is not ready yet.";
   }
@@ -64,6 +67,16 @@ export const LAUNCH_REFUSALS: Record<string, string> = {
   page_template_version_locked: "The template version of a page can change only through Update from template.",
   page_unresolved_placeholder:
     "Not published. The page still has a placeholder in double braces, such as {{email}}. Replace it with the real text first.",
+  page_starts_as_draft: "A page starts as a draft. Save it first, then publish it.",
+  page_not_checked: "Not published. The site has changed since its last compliance check. Run Step 9 of the launch wizard again, then publish in Step 10.",
+  page_differs_from_checked: "Not published. Save the draft, run the compliance check in Step 9 of the launch wizard, then publish in Step 10.",
+  pages_not_all_read: "Not published. Tick every page to show that you have read it.",
+  compliance_not_allowed: "Only the owner and operators can check and publish a site.",
+  compliance_content_changed: "The site changed while it was being checked. Run the check again.",
+  brand_domain_uses_other_name: "That domain contains the name of your product, its seller, a rival or a platform. The affiliate rules do not allow it. Choose another.",
+  brand_domain_site_live: "The site is live on its present domain. Take it offline before changing the domain.",
+  media_in_use: "A published page shows this. Publish the page without it first.",
+  note_in_future: "The date is in the future.",
   domain_taken: "That domain is already used by another brand.",
   domain_not_found: "That domain is no longer on this brand. Reload the page.",
   domain_bad_reason: GENERIC,

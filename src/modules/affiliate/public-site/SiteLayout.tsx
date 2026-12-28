@@ -1,8 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getBrand, getPages, getSignup, isPreview, siteBase } from "@/modules/affiliate/site/public-site";
+import type { PageType } from "@/modules/affiliate/build/page-types";
+import { themeStyle } from "@/modules/affiliate/build/themes";
+import { getBrand, getPages, getSignup, getSite, isPreview, siteBase } from "@/modules/affiliate/site/public-site";
 import { SignupForm } from "./SignupForm";
+import "./fonts";
 import "./site.css";
+
+/** The menu of a site the launch wizard built, in reading order. */
+const MENU: [PageType, string][] = [
+  ["review", "Review"], ["comparison", "Alternatives"], ["best_for", "By need"], ["buying_guide", "How to choose"], ["faq", "Questions"], ["about", "About"],
+];
 
 /** The public shell of a brand's site: its name, and links to the standard pages (S-01, S-04). */
 export default async function SiteLayout({
@@ -16,19 +24,30 @@ export default async function SiteLayout({
   const brand = await getBrand(host);
   if (!brand) notFound();
 
-  const [base, pages, signup, preview] = await Promise.all([siteBase(host), getPages(host), getSignup(host), isPreview()]);
+  const [base, pages, signup, preview, site] = await Promise.all([siteBase(host), getPages(host), getSignup(host), isPreview(), getSite(host)]);
+  const style = themeStyle(site.theme);
+  const menu = MENU.flatMap(([type, label]) => {
+    const page = pages.find((candidate) => candidate.page_type === type);
+    return page ? [{ slug: page.slug, label }] : [];
+  });
   const standard = pages.filter((page) => page.kind === "standard");
 
   return (
-    <div className="site">
+    <div className="site" data-themed={style ? "yes" : undefined} style={style}>
+      <a className="skip" href="#content">Skip to the page</a>
       <header className="site-header">
         <div className="wrap">
           <Link href={base || "/"} className="name">
             {brand.name}
           </Link>
+          {menu.length ? (
+            <nav aria-label="Main">
+              {menu.map((item) => <Link key={item.slug} href={`${base}/${item.slug}`}>{item.label}</Link>)}
+            </nav>
+          ) : null}
         </div>
       </header>
-      <main>
+      <main id="content">
         <div className="wrap">{children}</div>
       </main>
       <footer className="site-footer">

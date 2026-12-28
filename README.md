@@ -30,6 +30,19 @@ Apply: run `0013_wizard.sql`, then `0014_platforms.sql`, then `supabase/verify_w
 
 Apply: run `0015_research.sql` after 0014, then `supabase/verify_research.sql` (seven rows "ok" and one of information).
 
+## Affiliate launch wizard, phase 3 (AW-11 to AW-15)
+
+| File | What it does | Stories |
+| --- | --- | --- |
+| `supabase/migrations/0016_site_build.sql` | Name ideas and domain rules; page types and search fields; original notes and pictures; public functions with the new fields | AW-11, AW-12, AW-15 |
+| `supabase/migrations/0017_compliance_gate.sql` | Compliance runs, the fingerprint of the checked site, the gate on publishing and going live | AW-13, AW-14, K-05 |
+| `src/modules/affiliate/build/` | Names, registry lookup, themes, page drafts and prompts, the site check, sitemap and structured data, the saves | AW-11 to AW-15 |
+| `src/modules/affiliate/screens/build/` | Steps 7 to 10 | AW-11 to AW-15 |
+| `src/modules/affiliate/public-site/` | The magazine layout, disclosures, sitemap.xml, robots.txt, pictures | AW-12, AW-15 |
+| `supabase/tests/site_build_rules.sql`, `src/modules/affiliate/build/build.test.ts`, `e2e/wizard-site.spec.ts` | Tests | AW-11 to AW-15 |
+
+Apply: review `0017_compliance_gate.sql` (it changes publishing rules), then run `0016_site_build.sql`, `0017_compliance_gate.sql` and `supabase/verify_site_build.sql` (eight rows "ok"). The compliance and domain checks need `SUPABASE_SERVICE_ROLE_KEY` on the server.
+
 ## Batch 2: go-live gate (S-01) and email sign-up (S-08)
 
 Plan: `docs/plans/batch-2-plan.md`. Sabotage report: `docs/plans/batch-2-sabotage-report.md`.

@@ -6,12 +6,17 @@
  * page needs. Nothing in a page body can inject script or markup.
  *
  * Supported: "## " and "### " headings, "- " lists, "1. " lists, paragraphs,
- * **bold**, [text](url), and a call-to-action line: [[cta:Button label]]
+ * **bold**, [text](url), pipe tables, a call-to-action line: [[cta:Button label]],
+ * and lines such as [[note:id]], which the caller turns into a block (AW-15).
  */
 
 export interface RenderOptions {
   /** Where the page's call-to-action button points, e.g. "/go/offer-slug". */
   ctaHref?: string;
+  /** Put before links to the site's own pages: "/site/example.com" in a preview. */
+  linkBase?: string;
+  /** Ready HTML for [[name:id]] lines. Without an answer the line is left out. The caller escapes. */
+  block?: (name: string, id: string) => string | undefined;
 }
 
 export function escapeHtml(text: string): string {
@@ -31,24 +36,29 @@ export function safeUrl(url: string): string | undefined {
   return undefined;
 }
 
-function inline(escaped: string): string {
+function inline(escaped: string, linkBase = ""): string {
   return escaped
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (whole, label: string, url: string) => {
       const href = safeUrl(url.replace(/&amp;/g, "&"));
       if (!href) return label;
       const external = /^https?:/i.test(href);
-      return `<a href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noopener nofollow"' : ""}>${label}</a>`;
+      return `<a href="${escapeHtml(href.startsWith("/") ? linkBase + href : href)}"${external ? ' target="_blank" rel="noopener nofollow"' : ""}>${label}</a>`;
     })
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
 }
 
 const CTA = /^\[\[cta:(.+)\]\]$/;
+const BLOCK = /^\[\[([a-z]+):([^\]]+)\]\]$/;
+const TABLE_ROW = /^\|(.+)\|$/;
+const TABLE_RULE = /^\|(?:\s*:?-{3,}:?\s*\|)+$/;
 
 export function renderMarkdown(source: string, options: RenderOptions = {}): string {
   const lines = source.replace(/\r\n?/g, "\n").split("\n");
   const html: string[] = [];
   let paragraph: string[] = [];
   let list: { tag: "ul" | "ol"; items: string[] } | undefined;
+  let table: string[][] = [];
+  const text = (raw: string) => inline(escapeHtml(raw), options.linkBase);
 
   const flushParagraph = () => {
     if (paragraph.length) html.push(`<p>${paragraph.join("<br>")}</p>`);
@@ -58,9 +68,21 @@ export function renderMarkdown(source: string, options: RenderOptions = {}): str
     if (list) html.push(`<${list.tag}>${list.items.map((item) => `<li>${item}</li>`).join("")}</${list.tag}>`);
     list = undefined;
   };
+  const flushTable = () => {
+    if (table.length) {
+      const [head, ...rows] = table;
+      const columns = head.map((_, index) => index);
+      html.push(
+        `<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${columns.map((i) => (head[i] ? `<th scope="col">${text(head[i])}</th>` : "<td></td>")).join("")}</tr></thead>` +
+          `<tbody>${rows.map((row) => `<tr>${columns.map((i) => (i === 0 ? `<th scope="row">${text(row[i] ?? "")}</th>` : `<td>${text(row[i] ?? "")}</td>`)).join("")}</tr>`).join("")}</tbody></table></div>`,
+      );
+    }
+    table = [];
+  };
   const flush = () => {
     flushParagraph();
     flushList();
+    flushTable();
   };
 
   for (const raw of lines) {
@@ -83,11 +105,28 @@ export function renderMarkdown(source: string, options: RenderOptions = {}): str
       continue;
     }
 
+    const block = line.match(BLOCK);
+    if (block) {
+      flush();
+      const ready = options.block?.(block[1], block[2]);
+      if (ready) html.push(ready);
+      continue;
+    }
+
+    const row = line.match(TABLE_ROW);
+    if (row) {
+      flushParagraph();
+      flushList();
+      if (!TABLE_RULE.test(line)) table.push(row[1].split("|").map((cell) => cell.trim()));
+      continue;
+    }
+    flushTable();
+
     const heading = line.match(/^(#{2,3})\s+(.+)$/);
     if (heading) {
       flush();
       const tag = heading[1].length === 2 ? "h2" : "h3";
-      html.push(`<${tag}>${inline(escapeHtml(heading[2]))}</${tag}>`);
+      html.push(`<${tag}>${text(heading[2])}</${tag}>`);
       continue;
     }
 
@@ -98,12 +137,12 @@ export function renderMarkdown(source: string, options: RenderOptions = {}): str
       const tag = bullet ? "ul" : "ol";
       if (list && list.tag !== tag) flushList();
       list ??= { tag, items: [] };
-      list.items.push(inline(escapeHtml((bullet ?? numbered)![1])));
+      list.items.push(text((bullet ?? numbered)![1]));
       continue;
     }
 
     flushList();
-    paragraph.push(inline(escapeHtml(line)));
+    paragraph.push(text(line));
   }
   flush();
   return html.join("\n");

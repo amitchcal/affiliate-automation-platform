@@ -104,7 +104,7 @@ authenticator app on their phone. The code changes every 30 seconds.
 ## The launch wizard
 
 A new brand needs only a working name. The launch wizard then leads an affiliate brand through 12 steps, from a
-profile to a live, tracked site. Steps 1 to 6 work today; the rest are listed and marked "Not built yet".
+profile to a live, tracked site. Steps 1 to 10 work today; the rest are listed and marked "Not built yet".
 
 - **Saving.** Answers save as they are typed. Closing the browser loses nothing, and the wizard reopens at the first
   unfinished step on any device.
@@ -122,6 +122,15 @@ profile to a live, tracked site. Steps 1 to 6 work today; the rest are listed an
   to reject (banned traffic, unproven claims, counterfeit, serious complaints) beat any score.
 - **Rivals.** Step 6 sets the product beside three to five alternatives. A pasted fact stays "Not confirmed" until a person
   opens its source.
+- **Name and domain.** Step 7 looks ten names up at the domain registry and refuses one that contains the product's, its
+  seller's or a rival's name, even misspelled. The owner buys the domain himself, on the registrar's own site.
+- **Site.** Step 8 prepares a review, a comparison, two guides, questions, an About page and four legal pages from the
+  confirmed facts, in a look that suits the niche. Each main page also needs a dated note of the owner's own. "We tested"
+  is allowed only beside a test note with evidence.
+- **Check.** Step 9 reads the whole site against the rules and names each problem, the words and the fix. Nothing can be
+  published without a pass, and any later change ends the pass.
+- **Publish.** Step 10 needs every page ticked as read, the domain proven and "Go live" confirmed. Until then visitors see
+  nothing.
 
 ---
 

@@ -60,8 +60,8 @@ run_suite() {
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
   done
-  # The launch wizard (AW-01 to AW-10). A second run of each proves it is safe to apply twice.
-  for m in 0013_wizard 0014_platforms 0015_research; do
+  # The launch wizard (AW-01 to AW-15). A second run of each proves it is safe to apply twice.
+  for m in 0013_wizard 0014_platforms 0015_research 0016_site_build 0017_compliance_gate; do
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
     $PSQL -d "$db" -f "supabase/migrations/$m.sql" >/dev/null
   done
@@ -137,3 +137,4 @@ run_suite map_test_privacy_signup supabase/tests/privacy_signup_rules.sql
 run_suite map_test_wizard supabase/tests/wizard_rules.sql
 run_suite map_test_platforms supabase/tests/platform_rules.sql
 run_suite map_test_research supabase/tests/research_rules.sql
+run_suite map_test_site_build supabase/tests/site_build_rules.sql

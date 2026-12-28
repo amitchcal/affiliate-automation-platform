@@ -67,6 +67,12 @@ export default async function PageEditor({
         </p>
       </div>
 
+      {page.page_type ? (
+        <p className="panel">
+          This page belongs to the launch wizard, which also holds its search fields and notes.{" "}
+          <Link href={`/brands/${brandId}/wizard/site/${page.id}`}>Edit it there</Link>
+        </p>
+      ) : null}
       <StatusMessages notice={notice} error={error} />
 
       <section className="stack" aria-labelledby="edit">

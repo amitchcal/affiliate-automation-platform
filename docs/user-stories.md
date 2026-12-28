@@ -267,11 +267,11 @@ Added 27 December 2026, approved by the owner. All stories apply to affiliate ma
 | AW-08 | As a beginner, I want niche ideas and candidate products, so that I have real options. | Must | Built (phase 2) | Pasted figures are read into candidates; unreadable rows are listed, not dropped. |
 | AW-09 | As a beginner, I want an honest score, so that I do not waste money. | Must | Built (phase 2) | Each factor shows value, source, date and reason; missing shows Unknown and lowers confidence; rejection rules override the score. |
 | AW-10 | As a beginner, I want rivals compared, so that readers can decide. | Must | Built (phase 2) | At least three rivals; every fact has a source link. |
-| AW-11 | As a beginner, I want safe brand names, so that the site can grow. | Must | Phase 3 | Ten names with availability or Unknown; a known seller's brand or misspelling is refused. |
-| AW-12 | As a beginner, I want a complete review site, so that I need no designer. | Must | Phase 3 | All pages exist; design from the niche; sitemap, valid schema, titles and descriptions. |
-| AW-13 | As the owner, I want publishing blocked on any failure, so that my accounts are safe. | Must | Phase 3 | Each failure names the rule, the text and the fix; the database refuses to publish without a current pass. |
-| AW-14 | As a beginner, I want to publish after approving, so that nothing goes live unseen. | Must | Phase 3 | Nothing is public before approval. |
-| AW-15 | As a beginner, I want prompts for my own notes and photographs, so that pages add value. | Should | Phase 3 | Each main page needs one original element before the compliance check passes. |
+| AW-11 | As a beginner, I want safe brand names, so that the site can grow. | Must | Built (phase 3) | Ten names with availability or Unknown; a known seller's brand or misspelling is refused. |
+| AW-12 | As a beginner, I want a complete review site, so that I need no designer. | Must | Built (phase 3) | All pages exist; design from the niche; sitemap, valid schema, titles and descriptions. |
+| AW-13 | As the owner, I want publishing blocked on any failure, so that my accounts are safe. | Must | Built (phase 3) | Each failure names the rule, the text and the fix; the database refuses to publish without a current pass. |
+| AW-14 | As a beginner, I want to publish after approving, so that nothing goes live unseen. | Must | Built (phase 3) | Nothing is public before approval. |
+| AW-15 | As a beginner, I want prompts for my own notes and photographs, so that pages add value. | Should | Built (phase 3) | Each main page needs one original element before the compliance check passes. |
 | AW-16 | As a beginner, I want a 90-day plan, so that I know what to write. | Should | Phase 4 | Keywords have a source; the calendar fits the weekly hours. |
 | AW-17 | As a beginner, I want all results in one place, so that I can see progress. | Should | Phase 4 | Clicks, conversions, commission, refunds and rankings for a date range. |
 | AW-18 | As a beginner, I want a weekly summary, so that I know what to do next. | Should | Phase 4 | Up to three actions, each tied to a figure. |

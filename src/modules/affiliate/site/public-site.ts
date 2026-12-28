@@ -1,6 +1,9 @@
+import { cache } from "react";
 import { headers } from "next/headers";
 import { createPublicClient } from "@/core/supabase/public";
 import { createClient } from "@/core/supabase/server";
+import type { PageType } from "@/modules/affiliate/build/page-types";
+import type { PageMedia } from "./media";
 
 export interface PublicBrand {
   name: string;
@@ -15,11 +18,23 @@ export interface PublicPageSummary {
   kind: "standard" | "offer" | "article";
   title: string;
   summary: string | null;
+  page_type: PageType | null;
+  published_at: string | null;
 }
 
 export interface PublicPage extends PublicPageSummary {
   body: string;
   cta_link: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  offer_name: string | null;
+  media: PageMedia;
+}
+
+export interface PublicSite {
+  theme: string | null;
+  /** The one address search engines should index. */
+  main_host: string | null;
 }
 
 /** "" on a brand's own domain; "/site/<domain>" when previewed on the admin host. */
@@ -48,20 +63,31 @@ async function read(publicFn: string, previewFn: string, host: string, extra: Re
   return createPublicClient().rpc(publicFn, { p_host: host, ...extra });
 }
 
-export async function getBrand(host: string): Promise<PublicBrand | null> {
+// Asked once for each request, however many parts of the page need it.
+export const getBrand = cache(async (host: string): Promise<PublicBrand | null> => {
   const { data } = await read("public_brand", "preview_brand", host);
   return (data as PublicBrand[] | null)?.[0] ?? null;
+});
+
+export const getSite = cache(async (host: string): Promise<PublicSite> => {
+  const { data } = await read("public_site", "preview_site", host);
+  return (data as PublicSite[] | null)?.[0] ?? { theme: null, main_host: null };
+});
+
+export async function getImage(host: string, id: string): Promise<{ mime: string; data: string } | null> {
+  const { data } = await read("public_image", "preview_image", host, { p_id: id });
+  return (data as { mime: string; data: string }[] | null)?.[0] ?? null;
 }
 
-export async function getPages(host: string): Promise<PublicPageSummary[]> {
+export const getPages = cache(async (host: string): Promise<PublicPageSummary[]> => {
   const { data } = await read("public_pages", "preview_pages", host);
   return (data as PublicPageSummary[] | null) ?? [];
-}
+});
 
-export async function getPage(host: string, slug: string): Promise<PublicPage | null> {
+export const getPage = cache(async (host: string, slug: string): Promise<PublicPage | null> => {
   const { data } = await read("public_page", "preview_page", host, { p_slug: slug });
   return (data as PublicPage[] | null)?.[0] ?? null;
-}
+});
 
 export interface SignupWording {
   consent_version: number;

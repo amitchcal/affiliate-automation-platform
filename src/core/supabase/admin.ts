@@ -5,10 +5,11 @@ import { createClient } from "@supabase/supabase-js";
  * Sending invitation and sign-in emails through Supabase Auth (T-03).
  *
  * The service role key is read only here, from SUPABASE_SERVICE_ROLE_KEY: a
- * server-only variable, never NEXT_PUBLIC_, never committed. It is used for two
+ * server-only variable, never NEXT_PUBLIC_, never committed. It is used for three
  * things, each only after the database has accepted the signed-in person's
  * request: inviteUserByEmail (after create_invitation or resend_invitation,
- * T-03), and recording a domain check's result (after can_check_domain, S-01).
+ * T-03), recording a domain check's result (after can_check_domain, S-01), and
+ * recording a compliance check's result (after read_compliance_snapshot, AW-13).
  * Nothing here logs an address, a link, or a key.
  */
 
@@ -70,4 +71,18 @@ export async function recordDomainCheck(
     p_reason: reason,
   });
   return { error: error ? error.message : null };
+}
+
+/**
+ * AW-13: records the server's compliance check of a site. Only the service role
+ * may (record_compliance_run in 0017); the caller has read the snapshot as the
+ * signed-in person, which the database allows to the owner and operators only.
+ */
+export async function recordComplianceRun(brandId: string, actorId: string, fingerprint: string, findings: unknown[]): Promise<{ passed: boolean; error: string | null }> {
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceKey) return { passed: false, error: "not_configured" };
+  const { data, error } = await noSession(serviceKey).rpc("record_compliance_run", {
+    p_brand: brandId, p_actor: actorId, p_fingerprint: fingerprint, p_findings: findings,
+  });
+  return { passed: data === true, error: error ? error.message : null };
 }

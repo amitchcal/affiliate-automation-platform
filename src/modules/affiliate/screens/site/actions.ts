@@ -214,7 +214,7 @@ async function writeDraft(formData: FormData) {
     .from("site_pages")
     .update({ title, summary, draft_body: body })
     .eq("id", pageId)
-    .select("id, kind, offer_id");
+    .select("id, kind, offer_id, meta_title, meta_description");
   if (error) back(pagePath(brandId, pageId), "error", `The draft was not saved: ${error.message}`);
   if (!data || data.length === 0) back(pagePath(brandId, pageId), "error", "The draft was not saved. Your role may not allow it.");
   return { supabase, brandId, pageId, title, summary, body, page: data![0] };
@@ -254,7 +254,7 @@ export async function publishPage(formData: FormData) {
 
   const { error } = await supabase
     .from("site_pages")
-    .update({ status: "published", published_title: title, published_summary: summary, published_body: body })
+    .update({ status: "published", published_title: title, published_summary: summary, published_body: body, published_meta_title: page.meta_title, published_meta_description: page.meta_description })
     .eq("id", pageId);
   if (error) {
     const message = error.message.includes("standard page")

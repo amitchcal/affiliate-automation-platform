@@ -185,6 +185,8 @@ interface DnsEntry {
   txt?: string[];
   cname?: string[];
   a?: string[];
+  /** What the fake registry answers for this name (AW-11). Left out: no answer. */
+  registered?: boolean;
 }
 const dns: Record<string, DnsEntry> = {};
 
